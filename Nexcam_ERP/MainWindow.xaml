@@ -1,0 +1,344 @@
+﻿<Window x:Class="Nexcam_ERP.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:Icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="720" Width="1080" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Background="Transparent">
+    <Border Background="#FFEFF3F6" CornerRadius="20" MouseDown="Border_MouseDown" MouseLeftButtonDown="Border_MouseLeftButtonDown">
+        <Grid x:Name="MainGrid">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Column="1">
+                <!--Menu Icon-->
+                <Button x:Name="MenuBtn" DockPanel.Dock="Left" Style="{StaticResource openmenuButton}" Click="MenuBtn_Click">
+                    <Icon:PackIconMaterial Kind="Menu" Width="20" Height="20"/>
+                </Button>
+
+                <!--Search-->
+                <TextBox x:Name="SearchTxb" DockPanel.Dock="Left" Style="{StaticResource searchTextBox}" KeyDown="SearchTxb_KeyDown"/>
+                <Button x:Name="DeleteBtn" DockPanel.Dock="Left" Background="Transparent" Width="20" Height="20" HorizontalAlignment="Left" Margin="-40,0,0,0" BorderBrush="{x:Null}" Foreground="#FF6E7783" OverridesDefaultStyle="True" Click="DeleteBtn_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <ContentPresenter HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Icon:PackIconMaterial Kind="CloseCircleOutline"/>
+                </Button>
+
+                <!--Login-->
+                <Border DockPanel.Dock="Right" Height="50" Width="150" Padding="3" Background="White" CornerRadius="20" HorizontalAlignment="Right" Margin="0,10,10,10">
+                    <Button x:Name="LogIn_Btn" Background="{x:Null}" BorderBrush="{x:Null}" FontSize="17" FontWeight="Bold" OverridesDefaultStyle="True" Click="LogIn_Btn_Click">
+                        <Grid x:Name="Button_Grid" Width="142" Height="30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="1" Content="로그인" Style="{StaticResource menuButtonLabel}" HorizontalContentAlignment="Right" Padding="5,3,5,5" FontSize="17"/>
+                            <Icon:PackIconMaterial Grid.Column="2" Kind="Login" Style="{StaticResource menuButtonIcon}" Margin="0,0,0,0" Width="15" Height="14"/>
+                        </Grid>
+                        
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                    <ContentPresenter HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <Button.Resources>
+                            <Style TargetType="{x:Type Border}">
+                                <Setter Property="CornerRadius" Value="20"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Border>
+                <Border DockPanel.Dock="Right" Height="50" Width="50" Padding="3" Background="White" CornerRadius="100" HorizontalAlignment="Right" Margin="0,10,10,10">
+                    <Ellipse>
+                        <Ellipse.Fill>
+                            <ImageBrush ImageSource="/_Image/NEXCAM_LOGO_icon.png"/>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </Border>
+
+            </DockPanel>
+
+            <!--Left Menu-->
+            <Border Grid.Row="0" Grid.RowSpan="2" Background="#FFFFE100" CornerRadius="20,0,0,20">
+                <DockPanel>
+                    <!--Menu Titles-->
+                    <Grid DockPanel.Dock="Top">
+                        <Label Content="NEXCAM ERP" Foreground="Black" FontSize="22" Height="50" FontWeight="SemiBold" Margin="0,10,0,10" HorizontalAlignment="Center" VerticalContentAlignment="Center"/>
+                    </Grid>
+
+                    <!--Close Window-->
+                    <Grid DockPanel.Dock="Bottom">
+                        <Button x:Name="CloseWindow" Style="{StaticResource closeButton}" Margin="5,5,0,5" Click="CloseWindow_Click">
+                            <Icon:PackIconMaterial Kind="WindowClose" Width="25" Height="25"/>
+                        </Button>
+                    </Grid>
+
+                    <!--Menu Separator-->
+                    <Separator DockPanel.Dock="Top" Margin="20,0,20,0" Height="0.8" Background="#FFD4BB00"/>
+
+                    <!--Menu Buttons-->
+                    <StackPanel DockPanel.Dock="Top">
+
+                        <!-- 대시보드 -->
+                        <Button Style="{StaticResource menuButton}">
+                            <Grid Width="250" Height="30">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="30"/>
+                                    <ColumnDefinition Width="10"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Icon:PackIconMaterial Kind="HomeVariant" Style="{StaticResource menuButtonIcon}"/>
+                                    <Label Content="대시보드" Style="{StaticResource menuButtonLabel}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+
+
+                        <!-- 영업 -->
+                        <Button Style="{StaticResource menuButton}" Click="ExpansionBtn_Click">
+                            <Grid Width="250" Height="30">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="30"/>
+                                    <ColumnDefinition Width="10"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Icon:PackIconMaterial Kind="AccountTie" Style="{StaticResource menuButtonIcon}"/>
+                                    <Label Content="영업" Style="{StaticResource menuButtonLabel}"/>
+                                </StackPanel>
+                                <Button Style="{StaticResource menuButtonEX}"/>
+                            </Grid>
+                        </Button>
+
+                        <StackPanel x:Name="Business" Visibility="Collapsed" Background="#FFDCCA43">
+                            <Button Style="{StaticResource submenuButton}" Click="ExpansionBtn_Click_1">
+                                <Grid Style="{StaticResource submenuGrid}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="30"/>
+                                        <ColumnDefinition Width="5"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="영업 관리" Style="{StaticResource submenuLabel}"/>
+                                    <Button Style="{StaticResource submenuButtonEX}"/>
+                                </Grid>
+                            </Button>
+
+                            <StackPanel x:Name="Management" Visibility="Collapsed" Background="#FFBBAC46">
+                                <Button Style="{StaticResource subsubmenuButton}">
+                                    <Grid Style="{StaticResource submenuGrid}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Separator Background="#FFDCCA43" RenderTransformOrigin="0.5,0.5">
+                                            <Separator.RenderTransform>
+                                                <RotateTransform Angle="90"/>
+                                            </Separator.RenderTransform>
+                                        </Separator>
+                                        <Label Content="견적 등록" Style="{StaticResource submenuLabel}"/>
+                                    </Grid>
+                                </Button>
+                                <Button Style="{StaticResource subsubmenuButton}">
+                                    <Grid Style="{StaticResource submenuGrid}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Separator Background="#FFDCCA43" RenderTransformOrigin="0.5,0.5">
+                                            <Separator.RenderTransform>
+                                                <RotateTransform Angle="90"/>
+                                            </Separator.RenderTransform>
+                                        </Separator>
+                                        <Label Content="수주 등록" Style="{StaticResource submenuLabel}"/>
+                                    </Grid>
+                                </Button>
+                                <Button Style="{StaticResource subsubmenuButton}">
+                                    <Grid Style="{StaticResource submenuGrid}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Separator Background="#FFDCCA43" RenderTransformOrigin="0.5,0.5">
+                                            <Separator.RenderTransform>
+                                                <RotateTransform Angle="90"/>
+                                            </Separator.RenderTransform>
+                                        </Separator>
+                                        <Label Content="거래명세서 발행" Style="{StaticResource submenuLabel}"/>
+                                    </Grid>
+                                </Button>
+                                <Button Style="{StaticResource subsubmenuButton}">
+                                    <Grid Style="{StaticResource submenuGrid}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Separator Background="#FFDCCA43" RenderTransformOrigin="0.5,0.5">
+                                            <Separator.RenderTransform>
+                                                <RotateTransform Angle="90"/>
+                                            </Separator.RenderTransform>
+                                        </Separator>
+                                        <Label Content="세금계산서 처리" Style="{StaticResource submenuLabel}"/>
+                                    </Grid>
+                                </Button>
+                                <Button Style="{StaticResource subsubmenuButton}">
+                                    <Grid Style="{StaticResource submenuGrid}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Separator Background="#FFDCCA43" RenderTransformOrigin="0.5,0.5">
+                                            <Separator.RenderTransform>
+                                                <RotateTransform Angle="90"/>
+                                            </Separator.RenderTransform>
+                                        </Separator>
+                                        <Label Content="회계 처리" Style="{StaticResource submenuLabel}"/>
+                                    </Grid>
+                                </Button>
+                            </StackPanel>
+
+                            <Button Style="{StaticResource submenuButton}">
+                                <Grid Style="{StaticResource submenuGrid}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="30"/>
+                                        <ColumnDefinition Width="5"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="영업 현황" Style="{StaticResource submenuLabel}"/>
+                                    <Button Style="{StaticResource submenuButtonEX}"/>
+                                </Grid>
+                            </Button>
+
+                            <Button Style="{StaticResource submenuButton}">
+                                <Grid Style="{StaticResource submenuGrid}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="30"/>
+                                        <ColumnDefinition Width="5"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="영업 분석" Style="{StaticResource submenuLabel}"/>
+                                    <Button Style="{StaticResource submenuButtonEX}"/>
+                                </Grid>
+                            </Button>
+                        </StackPanel>
+
+
+                        <!-- 직원 -->
+                        <Button Style="{StaticResource menuButton}" Click="ExpansionBtn_Click">
+                            <Grid Width="250" Height="30">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="30"/>
+                                    <ColumnDefinition Width="10"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Icon:PackIconMaterial Kind="HumanMaleMale" Style="{StaticResource menuButtonIcon}"/>
+                                    <Label Content="직원" Style="{StaticResource menuButtonLabel}"/>
+                                </StackPanel>
+                                <Button Style="{StaticResource menuButtonEX}"/>
+                            </Grid>
+                        </Button>
+
+                        <StackPanel x:Name="Employee_submenu" Visibility="Collapsed" Background="#FFDCCA43">
+                            <Button Style="{StaticResource submenuButton}">
+                                <Grid Style="{StaticResource submenuGrid}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="30"/>
+                                        <ColumnDefinition Width="5"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="직원 관리" Style="{StaticResource submenuLabel}"/>
+                                    <Button Style="{StaticResource submenuButtonEX}"/>
+                                </Grid>
+                            </Button>
+                        </StackPanel>
+
+
+                        <!-- 재고 -->
+                        <Button Style="{StaticResource menuButton}" Click="ExpansionBtn_Click">
+                            <Grid Width="250" Height="30">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="30"/>
+                                    <ColumnDefinition Width="10"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Icon:PackIconMaterial Kind="Warehouse" Style="{StaticResource menuButtonIcon}"/>
+                                    <Label Content="재고" Style="{StaticResource menuButtonLabel}"/>
+                                </StackPanel>
+                                <Button  Style="{StaticResource menuButtonEX}"/>
+                            </Grid>
+                        </Button>
+
+
+                        <!-- 관리 -->
+                        <Button Style="{StaticResource menuButton}" Click="ExpansionBtn_Click">
+                            <Grid Width="250" Height="30">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="30"/>
+                                    <ColumnDefinition Width="10"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Icon:PackIconMaterial Kind="FileDocument" Style="{StaticResource menuButtonIcon}"/>
+                                    <Label Content="관리" Style="{StaticResource menuButtonLabel}"/>
+                                </StackPanel>
+                                <Button Style="{StaticResource menuButtonEX}"/>
+                            </Grid>
+                        </Button>
+
+
+                        <!-- 시스템 설정 -->
+                        <Button Style="{StaticResource menuButton}" Click="ExpansionBtn_Click">
+                            <Grid Width="250" Height="30">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="30"/>
+                                    <ColumnDefinition Width="10"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Icon:PackIconMaterial Kind="Cog" Style="{StaticResource menuButtonIcon}"/>
+                                    <Label Content="시스템설정" Style="{StaticResource menuButtonLabel}"/>
+                                </StackPanel>
+                                <Button Style="{StaticResource menuButtonEX}"/>
+                            </Grid>
+                        </Button>
+
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!--Viewer-->
+            <Border>
+
+            </Border>
+        </Grid>
+    </Border>
+</Window>
